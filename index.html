@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eBook Creator Platform - MCA Final Year Presentation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#070a13',
+                            card: '#111827',
+                            border: '#1f2937',
+                            accent: '#6366f1',
+                            cyan: '#06b6d4',
+                            magenta: '#ec4899'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #030712;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        /* Fixed Slide Viewport Dimensions (16:9 HD standard resolution container) */
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #0b0f19;
+            border: 1px solid #1f2937;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px 64px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            margin: 0 auto;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Global Ambient Slide Backdrop */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 95% 5%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 5% 95%, rgba(6, 182, 212, 0.12) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* Presentation Header & Title rules */
+        .slide-header {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+        .slide-title-wrapper {
+            position: relative;
+            z-index: 10;
+            margin-bottom: 24px;
+            text-align: left;
+            width: 100%;
+        }
+        .slide-title {
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: inline-block;
+            position: relative;
+        }
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #06b6d4);
+            border-radius: 2px;
+        }
+        .slide-content {
+            position: relative;
+            z-index: 10;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            min-height: 0; /* allows children to flex-shrink correctly */
+        }
+        .slide-footer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #1f2937;
+            padding-top: 16px;
+            font-size: 12px;
+            color: #9ca3af;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+        /* Custom styled checklists */
+        .aesthetic-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #d1d5db;
+        }
+        .aesthetic-list li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #06b6d4;
+            font-size: 14px;
+        }
+        /* Interactive Navigators */
+        .nav-btn {
+            background-color: #111827;
+            border: 1px solid #374151;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .nav-btn:hover {
+            background-color: #1f2937;
+            border-color: #4b5563;
+            color: #38bdf8;
+        }
+        /* Diagram styling utilities */
+        .uml-box {
+            background-color: #111827;
+            border: 1px solid #374151;
+            border-radius: 12px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .uml-header {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            border-bottom: 1px solid #374151;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="p-8 flex flex-col items-center justify-start min-h-screen">
+
+    <!-- Top Interactive Presentation Hub Toolbar -->
+    <div class="w-full max-w-[1280px] mb-6 flex flex-col md:flex-row justify-between items-center gap-4 bg-gray-900 border border-gray-800 p-4 rounded-xl z-20">
+        <div class="flex items-center gap-3">
+            <span class="bg-indigo-600 text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded text-white">MCA Dissertation</span>
+            <h2 class="text-sm font-semibold text-gray-300">AI-Powered eBook Platform (<span class="font-mono text-cyan-400">Ankit_Kumar_Singh_24MCA11.pdf</span>)</h2>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="toggleViewMode()" class="bg-gray-800 hover:bg-gray-700 text-xs font-semibold px-4 py-2 rounded-lg border border-gray-700 text-gray-200 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-layer-group"></i> <span id="view-mode-label">Switch to Scroll View</span>
+            </button>
+            <div id="slideshow-controls" class="flex items-center gap-2">
+                <button onclick="navigateSlide(-1)" class="nav-btn text-white"><i class="fa-solid fa-chevron-left mr-1"></i> Prev</button>
+                <span class="text-sm font-semibold font-mono text-cyan-400 min-w-[70px] text-center" id="slide-index-indicator">01 / 23</span>
+                <button onclick="navigateSlide(1)" class="nav-btn text-white">Next <i class="fa-solid fa-chevron-right ml-1"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Presentation Core Container -->
+    <div id="deck-wrapper" class="slideshow-active flex flex-col gap-12 w-full max-w-[1280px]">
+
+        <!-- ==========================================
+           SLIDE 1: TITLE SLIDE
+           ========================================== -->
+        <div class="slide-container" id="slide-1">
+            <div class="slide-header flex justify-between items-center">
+                <span class="text-xs font-bold tracking-widest text-indigo-400 uppercase">MCA Final Year Project Defense</span>
+                <span class="text-xs font-mono text-cyan-400">SESSION: 2024-2025</span>
+            </div>
+            <div class="slide-content justify-center items-start text-left">
+                <div class="mb-4 inline-flex items-center gap-2 bg-indigo-950/50 border border-indigo-800 px-3 py-1 rounded-full text-indigo-300">
+                    <i class="fa-solid fa-robot"></i>
+                    <span class="text-xs font-semibold uppercase tracking-wider">AI Powered eBook Platform Dissertation Workspace</span>
+                </div>
+                <h1 class="text-5xl font-extrabold font-poppins leading-tight text-white max-w-4xl tracking-tight mb-2">
+                    eBook Creator Platform
+                </h1>
+                <p class="text-xl text-cyan-400 font-medium tracking-wide mb-6">
+                    AI-Powered eBook Creation, Publishing &amp; Monetization Ecosystem
+                </p>
+                <div class="h-1 w-24 bg-gradient-to-r from-indigo-500 to-cyan-400 rounded mb-8"></div>
+                
+                <div class="grid grid-cols-4 gap-6 w-full text-left">
+                    <div class="border-l-2 border-indigo-500 pl-4">
+                        <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider block mb-1">Author / Candidate</span>
+                        <h4 class="text-sm font-bold text-white">Ankit Kumar Singh</h4>
+                        <p class="text-xs text-gray-400 mt-1">Roll No: 24112011</p>
+                        <p class="text-[10px] text-indigo-300 italic font-mono mt-0.5">Ref: Ankit_Kumar_Singh_24MCA11.pdf</p>
+                    </div>
+                    <div class="border-l-2 border-cyan-400 pl-4">
+                        <span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider block mb-1">Collaborating Team</span>
+                        <h4 class="text-sm font-semibold text-white">Amit Kumar Jha <span class="text-gray-400">(DevOps)</span></h4>
+                        <h4 class="text-sm font-semibold text-white">Ankit Kumar <span class="text-gray-400">(Frontend)</span></h4>
+                        <h4 class="text-sm font-semibold text-white">Harsh K. Thakur <span class="text-gray-400">(Frontend)</span></h4>
+                    </div>
+                    <div class="border-l-2 border-magenta pl-4">
+                        <span class="text-xs font-semibold text-magenta uppercase tracking-wider block mb-1">Project Supervisor</span>
+                        <h4 class="text-sm font-bold text-white">Mr. Jitender</h4>
+                        <p class="text-xs text-gray-400 mt-1">Assistant Professor, CSA Dept.</p>
+                    </div>
+                    <div class="border-l-2 border-indigo-400 pl-4">
+                        <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider block mb-1">GITAM Institution</span>
+                        <h4 class="text-sm font-bold text-white">Ganga Inst. of Tech. &amp; Mgmt.</h4>
+                        <p class="text-xs text-gray-400 mt-1">Kablana, Jhajjar, HR (NAAC 'A')</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>eBook Creator Platform Dissertation Overview</span>
+                <span>Slide 1 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 2: PROJECT OVERVIEW
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-2">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Project Overview</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-12 gap-8 items-center">
+                    <div class="col-span-7 space-y-4">
+                        <p class="text-base text-gray-300 leading-relaxed">
+                            The <strong>eBook Creator Platform</strong> is an advanced, multi-tenant digital ecosystem bridging automated content creation with secure self-publishing, interactive reader tools, and decentralized monetization structures.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-gray-900 border border-gray-800">
+                                <h4 class="text-indigo-400 font-semibold font-poppins text-sm mb-2">Decoupled Architecture</h4>
+                                <p class="text-xs text-gray-400">Single Page Application (SPA) rendering layered REST endpoints with low network latency.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gray-900 border border-gray-800">
+                                <h4 class="text-cyan-400 font-semibold font-poppins text-sm mb-2">Automated Synthesis</h4>
+                                <p class="text-xs text-gray-400">Built-in structural prompts compiling deep hierarchical text nodes dynamically.</p>
+                            </div>
+                        </div>
+                        <ul class="aesthetic-list">
+                            <li><strong>Target Audience Alignment:</strong> Writers seeking direct client contact, readers looking for fluid accessible content, and system supervisors.</li>
+                            <li><strong>Unified Pipeline:</strong> No complex context switches between writing tools, design suits, and subscription aggregators.</li>
+                        </ul>
+                    </div>
+                    <div class="col-span-5">
+                        <div class="p-6 rounded-2xl bg-gray-900 border border-indigo-900/50 flex flex-col justify-between h-[360px] relative overflow-hidden">
+                            <div class="absolute -right-16 -top-16 w-36 h-36 bg-cyan-500/10 rounded-full blur-2xl"></div>
+                            <div>
+                                <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest block mb-1">Engineering Model</span>
+                                <h3 class="text-xl font-bold font-poppins text-white mb-4">Core Ecosystem Loop</h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-950 border border-indigo-800 flex items-center justify-center text-xs text-indigo-300"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                    <span class="text-xs text-gray-300 font-medium">1. Prompt Idea Generation</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-800 flex items-center justify-center text-xs text-cyan-300"><i class="fa-solid fa-file-pen"></i></div>
+                                    <span class="text-xs text-gray-300 font-medium">2. Structural Markdown Editing</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-pink-950 border border-pink-800 flex items-center justify-center text-xs text-pink-300"><i class="fa-solid fa-receipt"></i></div>
+                                    <span class="text-xs text-gray-300 font-medium">3. Subscription Monetization Hub</span>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-gray-500 font-mono mt-4">Platform Reference: Ankit_Kumar_Singh_24MCA11.pdf</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ecosystem Concepts</span>
+                <span>Slide 2 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 3: PROBLEM STATEMENT
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-3">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Problem Statement</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-4 gap-6">
+                    <div class="p-6 rounded-2xl bg-gray-900/60 border border-gray-800 flex flex-col justify-between h-[360px]">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-red-950/50 border border-red-800 flex items-center justify-center text-red-400 text-xl mb-4"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <h3 class="font-poppins font-bold text-lg text-white mb-2">Creation Friction</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Traditional eBook drafting relies on heavily fragmented pipelines, requiring constant manual intervention to outline, sequence chapters, and compile exports.</p>
+                        </div>
+                        <span class="text-xs font-mono text-red-500">EFFORT LOSS: 70%+</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900/60 border border-gray-800 flex flex-col justify-between h-[360px]">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-orange-950/50 border border-orange-800 flex items-center justify-center text-orange-400 text-xl mb-4"><i class="fa-solid fa-diagram-predecessor"></i></div>
+                            <h3 class="font-poppins font-bold text-lg text-white mb-2">Publishing Barriers</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Aspiring independent authors must hop between document word processors, cover design applications, and rigid distribution networks with hefty cuts.</p>
+                        </div>
+                        <span class="text-xs font-mono text-orange-500">INTERMEDIARY LOSS</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900/60 border border-gray-800 flex flex-col justify-between h-[360px]">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-yellow-950/50 border border-yellow-800 flex items-center justify-center text-yellow-400 text-xl mb-4"><i class="fa-solid fa-users-slash"></i></div>
+                            <h3 class="font-poppins font-bold text-lg text-white mb-2">Audience Isolation</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Traditional reading ecosystems lack structured tools to establish subscription loops, leaving authors without a recurring audience base to monetize drafts.</p>
+                        </div>
+                        <span class="text-xs font-mono text-yellow-500">ENGAGEMENT DEFICIT</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900/60 border border-gray-800 flex flex-col justify-between h-[360px]">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-pink-950/50 border border-pink-800 flex items-center justify-center text-pink-400 text-xl mb-4"><i class="fa-solid fa-image-portrait"></i></div>
+                            <h3 class="font-poppins font-bold text-lg text-white mb-2">Cover Design Gaps</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">"Don't judge a book by its cover" is visually obsolete. Creating striking cover templates without software design training remains major technical overhead.</p>
+                        </div>
+                        <span class="text-xs font-mono text-pink-500">VISUAL DEFICIT</span>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Strategic Needs Assessment</span>
+                <span>Slide 3 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 4: SOLUTION
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-4">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Proposed Solution</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <p class="text-base text-gray-300">
+                            Our system introduces a modern ecosystem designed to streamline creative workflows by combining structural generative AI algorithms with complete monetization engines.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="p-3 bg-gray-900 border border-gray-800 rounded-lg flex items-start gap-3">
+                                <i class="fa-solid fa-bolt text-indigo-400 mt-1"></i>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">AI Content Co-pilot</h4>
+                                    <p class="text-xs text-gray-400">Integrated outlines, chapters content and graphic covers synthesis.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-gray-900 border border-gray-800 rounded-lg flex items-start gap-3">
+                                <i class="fa-solid fa-calendar-check text-cyan-400 mt-1"></i>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Scheduled Automation</h4>
+                                    <p class="text-xs text-gray-400">Cron-driven background publishing tasks ensuring structured content launches.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-gray-900 border border-gray-800 rounded-lg flex items-start gap-3">
+                                <i class="fa-solid fa-credit-card text-pink-400 mt-1"></i>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Direct Monetization Hooks</h4>
+                                    <p class="text-xs text-gray-400">Custom user-to-author subscription plans protecting digital access permissions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-5 rounded-xl bg-gray-900 border border-indigo-950 text-left">
+                            <i class="fa-solid fa-pen-nib text-indigo-400 text-xl mb-2"></i>
+                            <h3 class="text-sm font-bold text-white mb-1">Markdown Editor</h3>
+                            <p class="text-xs text-gray-400">Interactive workspace with nested dragging nodes for simple chapter order swaps.</p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-gray-900 border border-cyan-950 text-left">
+                            <i class="fa-solid fa-ranking-star text-cyan-400 text-xl mb-2"></i>
+                            <h3 class="text-sm font-bold text-white mb-1">Review Systems</h3>
+                            <p class="text-xs text-gray-400">Verified review feeds preventing fake scores and ensuring strict organic rank lists.</p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-gray-900 border border-pink-950 text-left">
+                            <i class="fa-solid fa-user-shield text-pink-400 text-xl mb-2"></i>
+                            <h3 class="text-sm font-bold text-white mb-1">Admin Controls</h3>
+                            <p class="text-xs text-gray-400">Full system oversight including book transfers, reports management, and tickets control.</p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-gray-900 border border-green-950 text-left">
+                            <i class="fa-solid fa-file-pdf text-green-400 text-xl mb-2"></i>
+                            <h3 class="text-sm font-bold text-white mb-1">Clean Exporters</h3>
+                            <p class="text-xs text-gray-400">Compile final raw data streams instantly into structured professional PDF and DOCX files.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Functional Scope Realization</span>
+                <span>Slide 4 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 5: TECHNOLOGY STACK
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-5">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Technology Stack</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-4 gap-6">
+                    <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest block mb-2">Client Architecture</span>
+                        <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2"><i class="fa-brands fa-react text-cyan-400"></i> Front-End</h3>
+                        <ul class="space-y-2 text-xs text-gray-400">
+                            <li><strong class="text-gray-200">Framework:</strong> React (Vite environment)</li>
+                            <li><strong class="text-gray-200">Styling:</strong> Tailwind CSS Engine</li>
+                            <li><strong class="text-gray-200">Icons:</strong> FontAwesome + Lucide Icons</li>
+                            <li><strong class="text-gray-200">Exporters:</strong> Dynamic Client-side compilers</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest block mb-2">Server Architecture</span>
+                        <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2"><i class="fa-brands fa-node-js text-green-400"></i> Back-End</h3>
+                        <ul class="space-y-2 text-xs text-gray-400">
+                            <li><strong class="text-gray-200">Framework:</strong> Express.js Server</li>
+                            <li><strong class="text-gray-200">Platform:</strong> Node.js Environment</li>
+                            <li><strong class="text-gray-200">Security:</strong> JSON Web Tokens (JWT)</li>
+                            <li><strong class="text-gray-200">Hashing:</strong> BCrypt secure salts</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <span class="text-xs font-mono text-pink-400 uppercase tracking-widest block mb-2">Persistence Layer</span>
+                        <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2"><i class="fa-solid fa-database text-yellow-500"></i> Database</h3>
+                        <ul class="space-y-2 text-xs text-gray-400">
+                            <li><strong class="text-gray-200">Database:</strong> MongoDB NoSQL</li>
+                            <li><strong class="text-gray-200">Model Layer:</strong> Mongoose ODM</li>
+                            <li><strong class="text-gray-200">Storage:</strong> Atlas Distributed Cluster</li>
+                            <li><strong class="text-gray-200">Structure:</strong> Document schemas</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <span class="text-xs font-mono text-green-400 uppercase tracking-widest block mb-2">Microservices Layer</span>
+                        <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2"><i class="fa-solid fa-microchip text-indigo-400"></i> Integrations</h3>
+                        <ul class="space-y-2 text-xs text-gray-400">
+                            <li><strong class="text-gray-200">Text AI:</strong> Google Gemini API</li>
+                            <li><strong class="text-gray-200">Image AI:</strong> Stability AI engine</li>
+                            <li><strong class="text-gray-200">Media:</strong> Multer local memory buffers</li>
+                            <li><strong class="text-gray-200">Scheduler:</strong> Node-Cron tasks scheduler</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6 p-3 bg-indigo-950/30 border border-indigo-900/50 rounded-xl text-center">
+                    <span class="text-xs text-indigo-300 font-mono">Detailed stack constraints mapped and verified in thesis reference: <strong>Ankit_Kumar_Singh_24MCA11.pdf</strong></span>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ecosystem Specifications</span>
+                <span>Slide 5 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 6: SYSTEM ARCHITECTURE (CONTEXT DIAGRAM)
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-6">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">System Context Architecture</h2>
+            </div>
+            <div class="slide-content justify-center items-center">
+                <!-- Inline System Architecture Diagram -->
+                <div class="relative w-full max-w-4xl h-[360px] border border-gray-800 bg-gray-950/60 rounded-2xl flex items-center justify-between p-8">
+                    
+                    <!-- Left Hand Actors column -->
+                    <div class="flex flex-col gap-10">
+                        <div class="p-3 w-40 bg-gray-900 border border-indigo-800 rounded-xl text-center shadow-lg">
+                            <span class="text-xs text-indigo-400 font-bold block"><i class="fa-solid fa-user mr-1"></i> Reader</span>
+                            <span class="text-[10px] text-gray-500 font-mono">Authenticates, Browses</span>
+                        </div>
+                        <div class="p-3 w-40 bg-gray-900 border border-cyan-800 rounded-xl text-center shadow-lg">
+                            <span class="text-xs text-cyan-400 font-bold block"><i class="fa-solid fa-pen-fancy mr-1"></i> Writer</span>
+                            <span class="text-[10px] text-gray-500 font-mono">Creates, Prompts AI</span>
+                        </div>
+                        <div class="p-3 w-40 bg-gray-900 border border-pink-800 rounded-xl text-center shadow-lg">
+                            <span class="text-xs text-magenta font-bold block"><i class="fa-solid fa-user-shield mr-1"></i> Superadmin</span>
+                            <span class="text-[10px] text-gray-500 font-mono">Manages, Resolves</span>
+                        </div>
+                    </div>
+
+                    <!-- Flow vectors mapping system boundary -->
+                    <div class="flex-grow flex items-center justify-center relative">
+                        <div class="absolute left-0 w-full h-[2px] bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 z-0 opacity-40"></div>
+                        
+                        <!-- Core platform central boundary -->
+                        <div class="p-6 w-56 bg-gradient-to-b from-gray-900 to-gray-950 border-2 border-indigo-500 rounded-2xl text-center shadow-2xl relative z-10">
+                            <span class="text-xs font-mono uppercase tracking-widest text-indigo-400 block mb-1">SYSTEM BOUNDARY</span>
+                            <h3 class="text-sm font-bold text-white mb-2">eBook Core Engine</h3>
+                            <div class="space-y-1 text-[9px] text-gray-400 font-mono">
+                                <p>/api/auth | /api/books</p>
+                                <p>/api/subscriptions</p>
+                                <p>/api/ai | /api/admin</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Hand Entities column -->
+                    <div class="flex flex-col gap-12">
+                        <div class="p-3 w-40 bg-gray-900 border border-green-800 rounded-xl text-center shadow-lg">
+                            <span class="text-xs text-green-400 font-bold block mb-1"><i class="fa-solid fa-robot"></i> Google GenAI</span>
+                            <span class="text-[10px] text-gray-400 font-mono">Gemini API Layer</span>
+                        </div>
+                        <div class="p-3 w-40 bg-gray-900 border border-yellow-700 rounded-xl text-center shadow-lg">
+                            <span class="text-xs text-yellow-500 font-bold block mb-1"><i class="fa-solid fa-database"></i> MongoDB Cluster</span>
+                            <span class="text-[10px] text-gray-400 font-mono">Atlas NoSQL Layer</span>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Platform Context Mappings</span>
+                <span>Slide 6 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 7: USE CASE DIAGRAM
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-7">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Ecosystem Use Cases</h2>
+            </div>
+            <div class="slide-content justify-center items-center">
+                <div class="grid grid-cols-3 gap-6 w-full">
+                    <!-- Column 1 -->
+                    <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="flex items-center gap-2 text-indigo-400 mb-3 font-semibold font-poppins">
+                            <i class="fa-solid fa-user-check"></i>
+                            <h3>Viewer Use Cases</h3>
+                        </div>
+                        <ul class="space-y-2 text-xs text-gray-400">
+                            <li><i class="fa-solid fa-circle-play text-indigo-500 mr-2"></i>Registration, Login &amp; Role Setup</li>
+                            <li><i class="fa-solid fa-circle-play text-indigo-500 mr-2"></i>Catalog Browse &amp; Chapter Reader</li>
+                            <li><i class="fa-solid fa-circle-play text-indigo-500 mr-2"></i>Subscribe to Writers Tiers</li>
+                            <li><i class="fa-solid fa-circle-play text-indigo-500 mr-2"></i>Submit System Ratings &amp; Feedbacks</li>
+                        </ul>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="flex items-center gap-2 text-cyan-400 mb-3 font-semibold font-poppins">
+                            <i class="fa-solid fa-pen-clip"></i>
+                            <h3>Writer Use Cases</h3>
+                        </div>
+                        <ul class="space-y-2 text-xs text-gray-400">
+                            <li><i class="fa-solid fa-circle-play text-cyan-500 mr-2"></i>Create, Edit &amp; Delete Book Schemas</li>
+                            <li><i class="fa-solid fa-circle-play text-cyan-500 mr-2"></i>Invoke AI Outline &amp; Text Generative Calls</li>
+                            <li><i class="fa-solid fa-circle-play text-cyan-500 mr-2"></i>Transfer Book Ownerships</li>
+                            <li><i class="fa-solid fa-circle-play text-cyan-500 mr-2"></i>Schedule Date / Time Releases</li>
+                        </ul>
+                    </div>
+                    <!-- Column 3 -->
+                    <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="flex items-center gap-2 text-magenta mb-3 font-semibold font-poppins">
+                            <i class="fa-solid fa-shield"></i>
+                            <h3>Superadmin Use Cases</h3>
+                        </div>
+                        <ul class="space-y-2 text-xs text-gray-400">
+                            <li><i class="fa-solid fa-circle-play text-pink-500 mr-2"></i>Manage/Delete Core User Credentials</li>
+                            <li><i class="fa-solid fa-circle-play text-pink-500 mr-2"></i>Review All Active/Draft Digital eBooks</li>
+                            <li><i class="fa-solid fa-circle-play text-pink-500 mr-2"></i>Override/Approve Ownership Transfer Requests</li>
+                            <li><i class="fa-solid fa-circle-play text-pink-500 mr-2"></i>Resolve Contact Tickets</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ecosystem Actors Interactions</span>
+                <span>Slide 7 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 8: CLASS DIAGRAM OVERVIEW
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-8">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Ecosystem Schema Class Diagram</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-4 gap-4">
+                    
+                    <!-- Class: User -->
+                    <div class="uml-box">
+                        <div class="uml-header text-center text-xs p-2 text-white font-mono">User Class</div>
+                        <div class="p-3 text-[10px] font-mono space-y-1 text-gray-300">
+                            <p>+ id: ObjectId</p>
+                            <p>+ name: String</p>
+                            <p>+ email: String</p>
+                            <p>+ isPro: Boolean</p>
+                            <p>+ role: enum</p>
+                            <hr class="border-gray-800 my-1">
+                            <p>+ matchPassword()</p>
+                        </div>
+                    </div>
+
+                    <!-- Class: Book -->
+                    <div class="uml-box">
+                        <div class="uml-header text-center text-xs p-2 text-indigo-300 font-mono">Book Class</div>
+                        <div class="p-3 text-[10px] font-mono space-y-1 text-gray-300">
+                            <p>+ id: ObjectId</p>
+                            <p>+ title: String</p>
+                            <p>+ author: UserRef</p>
+                            <p>+ chapters: Array</p>
+                            <p>+ status: enum</p>
+                            <hr class="border-gray-800 my-1">
+                            <p>+ autoPublish()</p>
+                        </div>
+                    </div>
+
+                    <!-- Class: Subscription -->
+                    <div class="uml-box">
+                        <div class="uml-header text-center text-xs p-2 text-cyan-300 font-mono">Subscription Class</div>
+                        <div class="p-3 text-[10px] font-mono space-y-1 text-gray-300">
+                            <p>+ viewerId: UserRef</p>
+                            <p>+ writerId: UserRef</p>
+                            <p>+ plan: enum</p>
+                            <p>+ status: String</p>
+                            <p>+ dates: Object</p>
+                            <hr class="border-gray-800 my-1">
+                            <p>+ renewPlan()</p>
+                        </div>
+                    </div>
+
+                    <!-- Class: Ticket -->
+                    <div class="uml-box">
+                        <div class="uml-header text-center text-xs p-2 text-magenta font-mono">Ticket Class</div>
+                        <div class="p-3 text-[10px] font-mono space-y-1 text-gray-300">
+                            <p>+ user: UserRef</p>
+                            <p>+ subject: String</p>
+                            <p>+ category: String</p>
+                            <p>+ priority: enum</p>
+                            <p>+ replies: Array</p>
+                            <hr class="border-gray-800 my-1">
+                            <p>+ resolveTicket()</p>
+                        </div>
+                    </div>
+
+                </div>
+                <p class="mt-4 text-center text-xs text-gray-400 font-mono">Relationships: User ↔ Book (1:M) | User ↔ Subscription (1:M) | Book ↔ Chapter (embedded)</p>
+            </div>
+            <div class="slide-footer">
+                <span>Logical Architecture Schemas</span>
+                <span>Slide 8 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 9: USER ROLES & PERMISSIONS
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-9">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">User Roles &amp; Permissions</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="overflow-hidden border border-gray-800 rounded-xl bg-gray-950">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="bg-gray-900 text-gray-300 uppercase tracking-widest font-mono border-b border-gray-800">
+                                <th class="p-4">Feature / Capabilities</th>
+                                <th class="p-4 text-center text-indigo-400">Viewer (Reader)</th>
+                                <th class="p-4 text-center text-cyan-400">Writer (Author)</th>
+                                <th class="p-4 text-center text-pink-400">Superadmin</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800 text-gray-300">
+                            <tr>
+                                <td class="p-4 font-semibold">Browse catalogs, view published chapters, use chatbot helper</td>
+                                <td class="p-4 text-center text-green-400 text-base"><i class="fa-solid fa-circle-check"></i></td>
+                                <td class="p-4 text-center text-green-400 text-base"><i class="fa-solid fa-circle-check"></i></td>
+                                <td class="p-4 text-center text-green-400 text-base"><i class="fa-solid fa-circle-check"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Generate AI book Outlines &amp; Chapters with Gemini</td>
+                                <td class="p-4 text-center text-red-500 text-base"><i class="fa-solid fa-circle-xmark"></i></td>
+                                <td class="p-4 text-center text-green-400 text-base"><i class="fa-solid fa-circle-check"></i></td>
+                                <td class="p-4 text-center text-green-400 text-base"><i class="fa-solid fa-circle-check"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Initiate/Execute book ownership transfers</td>
+                                <td class="p-4 text-center text-red-500 text-base"><i class="fa-solid fa-circle-xmark"></i></td>
+                                <td class="p-4 text-center text-green-400 text-base"><i class="fa-solid fa-circle-check"></i></td>
+                                <td class="p-4 text-center text-green-400 text-base"><i class="fa-solid fa-circle-check"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Global accounts override, manual db backup exports</td>
+                                <td class="p-4 text-center text-red-500 text-base"><i class="fa-solid fa-circle-xmark"></i></td>
+                                <td class="p-4 text-center text-red-500 text-base"><i class="fa-solid fa-circle-xmark"></i></td>
+                                <td class="p-4 text-center text-green-400 text-base"><i class="fa-solid fa-circle-check"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Role-Based Access Control Layer (RBAC)</span>
+                <span>Slide 9 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 10: KEY FEATURES - AUTHENTICATION
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-10">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Key Features - Authentication</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <p class="text-base text-gray-300">
+                            Securing our platform endpoints relies on stateless authorization schemas that avoid overhead sessions.
+                        </p>
+                        <ul class="aesthetic-list">
+                            <li><strong>JSON Web Tokens (JWT):</strong> Securely signed token verification stored in client caches to authenticate protected API requests.</li>
+                            <li><strong>Bcrypt secure salt hashing:</strong> Restricts plain text passwords in MongoDB Atlas.</li>
+                            <li><strong>RBAC Route Middleware:</strong> Rejects unauthorized operations based on active user context.</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 space-y-4 font-mono text-xs">
+                        <span class="text-cyan-400 font-bold tracking-wider">// Auth Middlewares Pattern</span>
+                        <div class="bg-gray-950 p-4 rounded-xl text-gray-300 border border-gray-800 space-y-1">
+                            <p class="text-pink-400">const verifyToken = (req, res, next) =&gt; {</p>
+                            <p class="pl-4">const token = req.headers['authorization'];</p>
+                            <p class="pl-4 text-green-400">if (!token) return res.status(403).send("Rejected");</p>
+                            <p class="pl-4">jwt.verify(token, SECRET, (err, decoded) =&gt; {</p>
+                            <p class="pl-8">req.userId = decoded.id;</p>
+                            <p class="pl-8">next();</p>
+                            <p class="pl-4">});</p>
+                            <p class="text-pink-400">};</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Identity Operations Boundary</span>
+                <span>Slide 10 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 11: KEY FEATURES - BOOK MANAGEMENT
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-11">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Key Features - Book Management</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="text-xl text-indigo-400 mb-3"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="font-poppins font-semibold text-lg text-white mb-2">Rich Markdown</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Integrated rich markdown canvas enabling immediate syntax rendering with code blocks, tables, and styled text layers.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="text-xl text-cyan-400 mb-3"><i class="fa-solid fa-arrows-up-down-left-right"></i></div>
+                        <h3 class="font-poppins font-semibold text-lg text-white mb-2">Chapter Ordering</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Drag-and-drop structural elements to rearrange chapter nodes instantly. Automatically synchronizes positions in MongoDB.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="text-xl text-pink-400 mb-3"><i class="fa-solid fa-clock"></i></div>
+                        <h3 class="font-poppins font-semibold text-lg text-white mb-2">Flexible Statuses</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Set book status node paths seamlessly across Draft, Publish, or future Scheduled states triggered automatically by Node-cron jobs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Writers Workspace Details</span>
+                <span>Slide 11 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 12: KEY FEATURES - AI INTEGRATION
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-12">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Key Features - AI Integration</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-12 gap-8 items-center">
+                    <div class="col-span-7 space-y-4">
+                        <p class="text-base text-gray-300">
+                            The platform connects Google's powerful <strong>Gemini API</strong> to streamline the writing process, helping authors generate outline blueprints and full chapter content in seconds.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+                                <span class="text-xs text-gray-300">Custom prompt parameters structure formatting tags natively.</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+                                <span class="text-xs text-gray-300">Stability AI hooks generate abstract high-res cover canvases.</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+                                <span class="text-xs text-gray-300">Generates instant context answers on platform support channels.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-5 bg-gray-900 border border-gray-800 rounded-2xl p-6 relative overflow-hidden">
+                        <div class="absolute -right-12 -bottom-12 w-32 h-32 bg-indigo-500/10 rounded-full blur-xl"></div>
+                        <h3 class="text-sm font-mono text-indigo-400 uppercase tracking-widest block mb-4">Gemini API Prompt Node</h3>
+                        <div class="p-4 bg-gray-950 border border-gray-800 rounded-xl text-[10px] font-mono text-gray-400">
+                            <p class="text-indigo-400">System Instruction:</p>
+                            <p class="mt-1 font-sans italic text-xs">"Act as a professional technical author. Generate an outlined table of contents for the book topic: [Topic]..."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Generative AI Connectivity Layers</span>
+                <span>Slide 12 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 13: KEY FEATURES - SUBSCRIPTION & NOTIFICATION
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-13">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Key Features - Subscriptions</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <p class="text-base text-gray-300">
+                            Our subscription model enables authors to cultivate structured monetization channels right on the platform.
+                        </p>
+                        <ul class="aesthetic-list">
+                            <li><strong>Subscribers Tier Logic:</strong> Free, Monthly, or Yearly plans to structure reading profiles.</li>
+                            <li><strong>Automatic Broadcasts:</strong> Scheduled book launch notifications are pushed to sub target feeds.</li>
+                            <li><strong>Real-Time Notification Hub:</strong> Event-driven triggers verify updates instantly across subscriber inboxes.</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 space-y-4">
+                        <h3 class="text-sm font-mono text-cyan-400 uppercase tracking-widest block mb-1">Subscriber Event-Flow</h3>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-center justify-between p-3 bg-gray-950 border border-gray-800 rounded-xl">
+                                <span>1. Author Schedules Release</span>
+                                <span class="bg-indigo-600/30 text-indigo-300 text-[10px] px-2 py-0.5 rounded font-mono">CRON RUNS</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-950 border border-gray-800 rounded-xl">
+                                <span>2. System Scans Active Subscribers</span>
+                                <span class="bg-cyan-600/30 text-cyan-300 text-[10px] px-2 py-0.5 rounded font-mono">DB QUERY</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-950 border border-gray-800 rounded-xl">
+                                <span>3. Inbox Alert Delivered Instantly</span>
+                                <span class="bg-green-600/30 text-green-300 text-[10px] px-2 py-0.5 rounded font-mono">PUSH COMPLETED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ecosystem Monetization &amp; Audience Retention</span>
+                <span>Slide 13 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 14: KEY FEATURES - REVIEW SYSTEM
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-14">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Key Features - Review System</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-12 gap-8 items-center">
+                    <div class="col-span-7 space-y-4">
+                        <p class="text-base text-gray-300">
+                            Our unified rating system prevents manipulation, giving users a clear path to evaluate books and creators.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-gray-900 border border-gray-800">
+                                <h4 class="font-poppins font-semibold text-sm text-white mb-1"><i class="fa-solid fa-star text-yellow-500 mr-1"></i> Star Rating Matrix</h4>
+                                <p class="text-xs text-gray-400">Supports granular 1 to 5 star scores for books and authors.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gray-900 border border-gray-800">
+                                <h4 class="font-poppins font-semibold text-sm text-white mb-1"><i class="fa-solid fa-font text-cyan-400 mr-1"></i> 500 Char Limits</h4>
+                                <p class="text-xs text-gray-400">Strict payload validations keep feedback relevant and high quality.</p>
+                            </div>
+                        </div>
+                        <ul class="aesthetic-list">
+                            <li>Calculates aggregate reader scores dynamically across active database document edits.</li>
+                        </ul>
+                    </div>
+                    <div class="col-span-5 bg-gray-900 border border-gray-800 rounded-2xl p-6 relative">
+                        <h3 class="text-sm font-mono text-pink-400 uppercase tracking-widest block mb-4">Calculated Average Pipeline</h3>
+                        <div class="bg-gray-950 p-4 rounded-xl text-xs font-mono text-gray-400 space-y-2 border border-gray-800">
+                            <p class="text-cyan-400">pipeline = [</p>
+                            <p class="pl-4">{ $match: { bookId: ObjectId(book) } },</p>
+                            <p class="pl-4">{ $group: { _id: "$bookId", avgScore: { $avg: "$stars" } } }</p>
+                            <p class="text-cyan-400">]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ecosystem Ratings &amp; Quality Boundaries</span>
+                <span>Slide 14 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 15: KEY FEATURES - ADMIN PANEL
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-15">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Key Features - Admin Panel</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="text-xl text-indigo-400 mb-3"><i class="fa-solid fa-users-gear"></i></div>
+                        <h3 class="font-poppins font-semibold text-lg text-white mb-2">User Administration</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Full user oversight to modify role scopes, manage verification badges, and flag or restrict accounts as needed.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="text-xl text-cyan-400 mb-3"><i class="fa-solid fa-file-export"></i></div>
+                        <h3 class="font-poppins font-semibold text-lg text-white mb-2">Catalog Oversight</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Monitor and transfer drafts or published books directly across author profiles to handle copyright issues.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="text-xl text-pink-400 mb-3"><i class="fa-solid fa-ticket"></i></div>
+                        <h3 class="font-poppins font-semibold text-lg text-white mb-2">Ticket Support</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Integrated support desk to quickly track, update, and resolve user technical issues directly from the dashboard.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Administration Dashboard Controls</span>
+                <span>Slide 15 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 16: DATABASE SCHEMA
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-16">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">MongoDB Schema Designs</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-5 gap-4">
+                    <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 text-left">
+                        <h4 class="text-xs font-bold text-indigo-400 font-mono mb-2">1. User Schema</h4>
+                        <ul class="text-[10px] space-y-1 text-gray-400 font-mono">
+                            <li>• name (Str)</li>
+                            <li>• email (Str)</li>
+                            <li>• password (Str)</li>
+                            <li>• avatar (Str)</li>
+                            <li>• isPro (Bool)</li>
+                            <li>• role (Enum)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 text-left">
+                        <h4 class="text-xs font-bold text-cyan-400 font-mono mb-2">2. Book Schema</h4>
+                        <ul class="text-[10px] space-y-1 text-gray-400 font-mono">
+                            <li>• title (Str)</li>
+                            <li>• author (Ref)</li>
+                            <li>• chapters [Arr]</li>
+                            <li>• category (Str)</li>
+                            <li>• status (Enum)</li>
+                            <li>• scheduled (Date)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 text-left">
+                        <h4 class="text-xs font-bold text-pink-400 font-mono mb-2">3. Subscription</h4>
+                        <ul class="text-[10px] space-y-1 text-gray-400 font-mono">
+                            <li>• viewerId (Ref)</li>
+                            <li>• writerId (Ref)</li>
+                            <li>• plan (Enum)</li>
+                            <li>• status (Str)</li>
+                            <li>• dates (Obj)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 text-left">
+                        <h4 class="text-xs font-bold text-green-400 font-mono mb-2">4. Inbox Schema</h4>
+                        <ul class="text-[10px] space-y-1 text-gray-400 font-mono">
+                            <li>• recipientId (Ref)</li>
+                            <li>• senderId (Ref)</li>
+                            <li>• subject (Str)</li>
+                            <li>• message (Str)</li>
+                            <li>• isRead (Bool)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 text-left">
+                        <h4 class="text-xs font-bold text-yellow-500 font-mono mb-2">5. Ticket Schema</h4>
+                        <ul class="text-[10px] space-y-1 text-gray-400 font-mono">
+                            <li>• user (Ref)</li>
+                            <li>• subject (Str)</li>
+                            <li>• category (Str)</li>
+                            <li>• priority (Enum)</li>
+                            <li>• status (Str)</li>
+                            <li>• replies [Arr]</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Logical Schema Definitions</span>
+                <span>Slide 16 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 17: SEQUENCE DIAGRAM - WRITER CREATES BOOK
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-17">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Sequence: Creator Workflow</h2>
+            </div>
+            <div class="slide-content justify-center items-center">
+                <div class="relative w-full max-w-4xl h-[340px] bg-gray-950/80 border border-gray-800 rounded-2xl flex flex-col justify-between p-6">
+                    <div class="flex justify-between text-xs font-mono text-gray-400 text-center">
+                        <div class="w-24 p-2 bg-indigo-950 border border-indigo-800 rounded-lg text-white">Writer UI</div>
+                        <div class="w-24 p-2 bg-gray-950 border border-gray-800 rounded-lg">Express API</div>
+                        <div class="w-24 p-2 bg-cyan-950 border border-cyan-800 rounded-lg text-white">Gemini AI</div>
+                        <div class="w-24 p-2 bg-yellow-950 border border-yellow-800 rounded-lg text-white">MongoDB</div>
+                    </div>
+                    
+                    <div class="flex-grow flex flex-col justify-center gap-4 relative font-mono text-[10px] text-gray-300">
+                        <!-- Sequence Line 1 -->
+                        <div class="flex justify-start items-center pl-8">
+                            <i class="fa-solid fa-arrow-right text-indigo-400 mr-2"></i>
+                            <span>1. Writer creates new book workspace draft</span>
+                            <span class="ml-auto text-gray-500">(HTTP POST /api/books)</span>
+                        </div>
+                        <!-- Sequence Line 2 -->
+                        <div class="flex justify-start items-center pl-16">
+                            <i class="fa-solid fa-arrow-right text-cyan-400 mr-2"></i>
+                            <span>2. Request sent to Google Gemini to auto-generate outlined chapters</span>
+                            <span class="ml-auto text-gray-500">(API Request payload)</span>
+                        </div>
+                        <!-- Sequence Line 3 -->
+                        <div class="flex justify-start items-center pl-24">
+                            <i class="fa-solid fa-arrow-left text-green-400 mr-2"></i>
+                            <span>3. Structured JSON schemas returned, parsing layout blocks</span>
+                            <span class="ml-auto text-gray-500">(Streaming parse complete)</span>
+                        </div>
+                        <!-- Sequence Line 4 -->
+                        <div class="flex justify-start items-center pl-32">
+                            <i class="fa-solid fa-arrow-right text-yellow-500 mr-2"></i>
+                            <span>4. Save finalized documents dynamically across Atlas DB layers</span>
+                            <span class="ml-auto text-gray-500">(Mongoose collection update)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>AI Chapter Synthesis Sequence</span>
+                <span>Slide 17 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 18: SEQUENCE DIAGRAM - VIEWER SUBSCRIPTION
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-18">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Sequence: Viewer Subscription</h2>
+            </div>
+            <div class="slide-content justify-center items-center">
+                <div class="relative w-full max-w-4xl h-[340px] bg-gray-950/80 border border-gray-800 rounded-2xl flex flex-col justify-between p-6">
+                    <div class="flex justify-between text-xs font-mono text-gray-400 text-center">
+                        <div class="w-24 p-2 bg-indigo-950 border border-indigo-800 rounded-lg text-white">Viewer UI</div>
+                        <div class="w-24 p-2 bg-gray-950 border border-gray-800 rounded-lg">Express API</div>
+                        <div class="w-24 p-2 bg-cyan-950 border border-cyan-800 rounded-lg text-white">Database</div>
+                        <div class="w-24 p-2 bg-pink-950 border border-pink-800 rounded-lg text-white">Inbox Hub</div>
+                    </div>
+                    
+                    <div class="flex-grow flex flex-col justify-center gap-4 relative font-mono text-[10px] text-gray-300">
+                        <!-- Line 1 -->
+                        <div class="flex justify-start items-center pl-8">
+                            <i class="fa-solid fa-arrow-right text-indigo-400 mr-2"></i>
+                            <span>1. Reader subscribes directly to author's workspace updates</span>
+                            <span class="ml-auto text-gray-500">(HTTP POST /api/subscriptions/follow)</span>
+                        </div>
+                        <!-- Line 2 -->
+                        <div class="flex justify-start items-center pl-16">
+                            <i class="fa-solid fa-arrow-right text-cyan-400 mr-2"></i>
+                            <span>2. Checks existing subscription documents and saves to database</span>
+                            <span class="ml-auto text-gray-500">(Composite Index update)</span>
+                        </div>
+                        <!-- Line 3 -->
+                        <div class="flex justify-start items-center pl-24">
+                            <i class="fa-solid fa-arrow-left text-green-400 mr-2"></i>
+                            <span>3. Return success payload triggering status indicator update</span>
+                            <span class="ml-auto text-gray-500">(HTTP 201 Created)</span>
+                        </div>
+                        <!-- Line 4 -->
+                        <div class="flex justify-start items-center pl-32">
+                            <i class="fa-solid fa-arrow-right text-pink-500 mr-2"></i>
+                            <span>4. Broadcast system alert and push welcome email to viewer</span>
+                            <span class="ml-auto text-gray-500">(Inbox Schema updated)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Audience Connection Sequence</span>
+                <span>Slide 18 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 19: PROJECT MODULES & APIS
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-19">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">System APIs &amp; Modules</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <h3 class="text-sm font-bold font-poppins text-indigo-400 mb-3"><i class="fa-solid fa-lock mr-2"></i> Auth &amp; Content Modules</h3>
+                        <ul class="space-y-2 text-xs font-mono text-gray-300">
+                            <li><strong class="text-indigo-400">POST /api/auth/register</strong> - Create account</li>
+                            <li><strong class="text-indigo-400">POST /api/auth/login</strong> - Validate &amp; Token issue</li>
+                            <li><strong class="text-indigo-400">GET /api/books</strong> - Catalog aggregation query</li>
+                            <li><strong class="text-indigo-400">PATCH /api/books/:id/status</strong> - State transition</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <h3 class="text-sm font-bold font-poppins text-cyan-400 mb-3"><i class="fa-solid fa-microchip mr-2"></i> AI &amp; Subscriptions Modules</h3>
+                        <ul class="space-y-2 text-xs font-mono text-gray-300">
+                            <li><strong class="text-cyan-400">POST /api/ai/outline</strong> - Calls Google Gemini outline</li>
+                            <li><strong class="text-cyan-400">POST /api/ai/generate</strong> - Synthesis chapter contents</li>
+                            <li><strong class="text-cyan-400">POST /api/subscriptions/follow</strong> - Creates subscriber link</li>
+                            <li><strong class="text-cyan-400">GET /api/admin/tickets</strong> - Fetch open support ticket requests</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ecosystem Route Directories</span>
+                <span>Slide 19 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 20: TESTING & QUALITY ASSURANCE
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-20">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Testing &amp; Quality Assurance</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <p class="text-base text-gray-300">
+                            Comprehensive validation sweeps ensure API integrity and secure prompt parsing.
+                        </p>
+                        <ul class="aesthetic-list">
+                            <li><strong>Supertest API verification:</strong> Tested server-side operations, checking error formatting and HTTP status codes.</li>
+                            <li><strong>State Machine Testing:</strong> Checked scheduled Cron publishing hooks to prevent content leaks.</li>
+                            <li><strong>Robust Prompt Engineering:</strong> Checked Gemini AI outline parsing to enforce clean formatting tags.</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 space-y-4">
+                        <h4 class="text-xs font-mono text-cyan-400 uppercase tracking-widest block mb-1">Ecosystem Validation Metrics</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs text-gray-300 mb-1">
+                                    <span>Core APIs Unit Test Coverage</span>
+                                    <span class="text-green-400 font-bold">92%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-gray-950 rounded-full overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width: 92%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-gray-300 mb-1">
+                                    <span>AI Content Prompt Integrity</span>
+                                    <span class="text-green-400 font-bold">96%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-gray-950 rounded-full overflow-hidden"><div class="h-full bg-cyan-400 rounded-full" style="width: 96%"></div></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-indigo-950/40 border border-indigo-900 rounded-xl text-center">
+                            <span class="text-[10px] text-indigo-300 font-mono">Formal test cases documented in file: <strong>Ankit_Kumar_Singh_24MCA11.pdf</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ecosystem Verification &amp; Security Validation</span>
+                <span>Slide 20 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 21: FUTURE ENHANCEMENTS
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-21">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Ecosystem Roadmap</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="text-xl text-indigo-400 mb-3"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                        <h3 class="font-poppins font-semibold text-lg text-white mb-2">Native App Builds</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Expand the React code base to React Native to deliver clean offline reading caches for Android and iOS devices.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="text-xl text-cyan-400 mb-3"><i class="fa-solid fa-credit-card"></i></div>
+                        <h3 class="font-poppins font-semibold text-lg text-white mb-2">Stripe Integrations</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Connect international payment gateways directly to manage recurring billing, subscription terms, and creator payouts seamlessly.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 text-left">
+                        <div class="text-xl text-pink-400 mb-3"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3 class="font-poppins font-semibold text-lg text-white mb-2">Advanced Analytics</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Build deep creator dashboard panels, tracking content heatmaps, reader retention rates, and subscriber growth curves.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ecosystem Scaling &amp; Horizons</span>
+                <span>Slide 21 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 22: CONCLUSION
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-22">
+            <div class="slide-title-wrapper">
+                <h2 class="slide-title">Conclusion</h2>
+            </div>
+            <div class="slide-content justify-center">
+                <div class="grid grid-cols-12 gap-8 items-center">
+                    <div class="col-span-7 space-y-4">
+                        <p class="text-base text-gray-300 leading-relaxed">
+                            The <strong>eBook Creator Platform</strong> successfully integrates modern MERN stack tools with Google Gemini to simplify content creation, management, and monetization.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-gray-900 border border-gray-800 rounded-xl">
+                                <h4 class="font-poppins font-semibold text-sm text-white mb-1"><i class="fa-solid fa-shield-halved text-cyan-400 mr-1"></i> Role Protection</h4>
+                                <p class="text-xs text-gray-400">Strict JWT endpoints securely separate admin, author, and reader access paths.</p>
+                            </div>
+                            <div class="p-4 bg-gray-900 border border-gray-800 rounded-xl">
+                                <h4 class="font-poppins font-semibold text-sm text-white mb-1"><i class="fa-solid fa-arrows-spin text-indigo-400 mr-1"></i> Scalable Workflows</h4>
+                                <p class="text-xs text-gray-400">Stateless, event-driven architecture makes scaling the platform straightforward.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-5 bg-gray-900 border border-gray-800 p-6 rounded-2xl relative overflow-hidden">
+                        <div class="absolute -right-16 -top-16 w-36 h-36 bg-cyan-500/10 rounded-full blur-2xl"></div>
+                        <i class="fa-solid fa-trophy text-yellow-500 text-3xl mb-4"></i>
+                        <h3 class="text-lg font-bold font-poppins text-white mb-2">Defense Summary</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Ready for production launch. This implementation bridges the gap between raw ideation and structured monetization in a single ecosystem.</p>
+                        <p class="text-[10px] text-gray-500 font-mono mt-4">Verified project files: Ankit_Kumar_Singh_24MCA11.pdf</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ecosystem Final Wrapup</span>
+                <span>Slide 22 of 23</span>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SLIDE 23: Q&A (DARK FINISH)
+           ========================================== -->
+        <div class="slide-container hidden" id="slide-23">
+            <div class="slide-header flex justify-between items-center">
+                <span class="text-xs font-bold tracking-widest text-indigo-400 uppercase">Presentation Defense Session</span>
+                <span class="text-xs font-mono text-cyan-400">GITAM MCA</span>
+            </div>
+            <div class="slide-content justify-center items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-950 border border-indigo-800 flex items-center justify-center text-indigo-300 text-3xl mb-6 shadow-lg">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h1 class="text-5xl font-extrabold font-poppins leading-tight text-white mb-4">
+                    Questions &amp; Answers
+                </h1>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
+                    Thank you for your valuable time and suggestions. We welcome any evaluation questions or critiques from the defense panel.
+                </p>
+                
+                <div class="grid grid-cols-3 gap-6 max-w-4xl w-full text-left">
+                    <div class="p-4 bg-gray-900 border border-gray-800 rounded-xl">
+                        <span class="text-xs text-indigo-400 font-mono uppercase tracking-widest block mb-1">Dissertation File</span>
+                        <h4 class="text-sm font-bold text-white">Ankit_Kumar_Singh_24MCA11.pdf</h4>
+                    </div>
+                    <div class="p-4 bg-gray-900 border border-gray-800 rounded-xl">
+                        <span class="text-xs text-cyan-400 font-mono uppercase tracking-widest block mb-1">Institution</span>
+                        <h4 class="text-sm font-bold text-white">GITAM Computer Applications</h4>
+                    </div>
+                    <div class="p-4 bg-gray-900 border border-gray-800 rounded-xl">
+                        <span class="text-xs text-pink-400 font-mono uppercase tracking-widest block mb-1">Session Year</span>
+                        <h4 class="text-sm font-bold text-white">Academic Term 2024-2025</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Session Defense Conclusion</span>
+                <span>Slide 23 of 23</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Slideshow Control Logic Script -->
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 23;
+        let isSlideshowView = true;
+
+        function updateSlideVisibility() {
+            if (!isSlideshowView) return; // If vertical scroll view is active, let CSS handle presentation
+
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                if (slide) {
+                    if (i === currentSlide) {
+                        slide.classList.remove('hidden');
+                    } else {
+                        slide.classList.add('hidden');
+                    }
+                }
+            }
+            document.getElementById('slide-index-indicator').innerText = 
+                `${currentSlide < 10 ? '0' + currentSlide : currentSlide} / ${totalSlides}`;
+        }
+
+        function navigateSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 1) currentSlide = totalSlides;
+            if (currentSlide > totalSlides) currentSlide = 1;
+            updateSlideVisibility();
+        }
+
+        function toggleViewMode() {
+            const wrapper = document.getElementById('deck-wrapper');
+            const toggleBtnLabel = document.getElementById('view-mode-label');
+            const slideshowControls = document.getElementById('slideshow-controls');
+
+            if (isSlideshowView) {
+                // Switch to Scroll view
+                isSlideshowView = false;
+                wrapper.classList.remove('slideshow-active');
+                wrapper.classList.add('flex', 'flex-col', 'gap-12');
+                toggleBtnLabel.innerText = "Switch to Slideshow View";
+                slideshowControls.classList.add('opacity-30', 'pointer-events-none');
+
+                // Make all slides visible
+                for (let i = 1; i <= totalSlides; i++) {
+                    const slide = document.getElementById(`slide-${i}`);
+                    if (slide) slide.classList.remove('hidden');
+                }
+            } else {
+                // Switch to Slideshow view
+                isSlideshowView = true;
+                wrapper.classList.add('slideshow-active');
+                toggleBtnLabel.innerText = "Switch to Scroll View";
+                slideshowControls.classList.remove('opacity-30', 'pointer-events-none');
+                updateSlideVisibility();
+            }
+        }
+
+        // Add keyboard arrow support
+        document.addEventListener('keydown', function(event) {
+            if (!isSlideshowView) return; // ignore if infinite scroll view active
+            if (event.key === 'ArrowRight' || event.key === 'Space') {
+                navigateSlide(1);
+            } else if (event.key === 'ArrowLeft') {
+                navigateSlide(-1);
+            }
+        });
+
+        // Initialize presentation on load
+        window.onload = function() {
+            updateSlideVisibility();
+        }
+    </script>
+</body>
+</html>
